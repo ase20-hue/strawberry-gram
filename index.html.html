@@ -20,46 +20,56 @@
             sans: ['Vazirmatn', 'sans-serif'],
           },
           colors: {
-            cream: '#FFFBF7',
+            cream: '#FFF9F5',
+            blush: '#FFE1E8',
             strawberry: {
               light: '#FFF0F3',
               pastel: '#FFD6E0',
-              main: '#FF8FA3',
-              dark: '#E86A82',
+              soft: '#FF8FA3',
+              main: '#FF5C77',
+              dark: '#E0435E',
             },
-            leaf: {
-              light: '#ECF8F1',
-              pastel: '#A8D5BA',
-              main: '#7BC099',
-              dark: '#4D966E',
+            berry: {
+              light: '#F4ECFA',
+              pastel: '#DEC7F2',
+              main: '#B57EDC',
+              dark: '#9358BD',
+            },
+            mint: {
+              light: '#E8F8EC',
+              pastel: '#BCE6C6',
+              main: '#8FD19E',
+              dark: '#4A9C60',
             },
             cocoa: {
-              light: '#8C7068',
-              main: '#4A352F',
+              light: '#8E6D68',
+              main: '#4A2E2B',
             }
           },
           boxShadow: {
-            cute: '0 10px 25px -5px rgba(255, 143, 163, 0.18), 0 4px 10px -4px rgba(74, 53, 47, 0.06)',
-            soft: '0 4px 14px rgba(74, 53, 47, 0.05)',
+            cute: '0 10px 28px -6px rgba(255, 92, 119, 0.14), 0 4px 12px -4px rgba(74, 46, 43, 0.05)',
+            soft: '0 4px 14px rgba(255, 92, 119, 0.10)',
           }
         }
       }
     };
   </script>
 
+  <!-- کتابخانه Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     body {
       font-family: 'Vazirmatn', sans-serif;
-      background-color: #FFFBF7;
-      color: #4A352F;
+      background-color: #FFF9F5;
+      color: #4A2E2B;
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(255, 214, 224, 0.45) 0%, transparent 28%),
-        radial-gradient(circle at 88% 18%, rgba(168, 213, 186, 0.35) 0%, transparent 26%),
-        radial-gradient(circle at 50% 90%, rgba(255, 214, 224, 0.3) 0%, transparent 35%);
+        radial-gradient(circle at 12% 8%, rgba(255, 225, 232, 0.6) 0%, transparent 28%),
+        radial-gradient(circle at 88% 16%, rgba(232, 248, 236, 0.65) 0%, transparent 26%),
+        radial-gradient(circle at 50% 92%, rgba(255, 225, 232, 0.45) 0%, transparent 35%);
       min-height: 100vh;
     }
 
-    /* انیمیشن لطیف برای دکمه و عناصر گوگولی */
     @keyframes popIn {
       0% { transform: scale(0.92); opacity: 0; }
       70% { transform: scale(1.03); opacity: 1; }
@@ -67,127 +77,100 @@
     }
 
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(4deg); }
     }
 
-    .animate-pop {
-      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
-    .animate-float {
-      animation: floatSlow 3.2s ease-in-out infinite;
-    }
+    .animate-pop { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
 
-    /* حذف فلش‌های پیش‌فرض اینپوت عددی */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
+    input[type="number"] { -moz-appearance: textfield; }
 
-    /* اسکرول‌بار لطیف */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #FFD6E0;
-      border-radius: 999px;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #FFD6E0; border-radius: 999px; }
   </style>
 </head>
-<body class="antialiased selection:bg-strawberry-pastel selection:text-cocoa-main pb-12">
+<body class="antialiased selection:bg-strawberry-pastel selection:text-cocoa-main pb-14">
 
-  <!-- نوار وضعیت اعلان (Toast) -->
+  <!-- اعلان شناور (Toast) -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3">
-    <div id="toast-inner" class="bg-cocoa-main text-cream px-5 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2">
+    <div class="bg-cocoa-main text-cream px-5 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2 whitespace-nowrap">
       <span id="toast-icon">🍓</span>
       <span id="toast-text">ذخیره شد!</span>
     </div>
   </div>
 
-  <!-- کانتینر اصلی -->
-  <main class="max-w-xl mx-auto px-4 pt-5 space-y-5">
+  <!-- کانتینر اصلی موبایل‌محور -->
+  <main class="max-w-xl mx-auto px-4 pt-5 space-y-5 relative">
 
-    <!-- ۱. هدر بالا با عکس هر دو نفر و تاریخ شمسی -->
-    <header class="bg-white/90 backdrop-blur-md rounded-3xl p-5 shadow-cute border border-strawberry-pastel/60 relative overflow-hidden">
-      <!-- تزیین دانه توت‌فرنگی در پس‌زمینه -->
-      <div class="absolute -top-6 -left-6 w-20 h-20 rounded-full bg-strawberry-light/80 pointer-events-none"></div>
-      <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-leaf-light/80 pointer-events-none"></div>
+    <!-- ۱. هدر بالا + انتخاب پروفایل -->
+    <header class="bg-white/95 backdrop-blur-md rounded-3xl p-5 shadow-cute border border-blush relative overflow-hidden">
+      <!-- تزیینات لطیف پس‌زمینه -->
+      <div class="absolute -top-8 -left-8 w-24 h-24 rounded-full bg-strawberry-light/90 pointer-events-none"></div>
+      <div class="absolute -bottom-8 -right-8 w-24 h-24 rounded-full bg-mint-light/90 pointer-events-none"></div>
 
       <div class="relative z-10">
-        <!-- عنوان و تاریخ امروز -->
-        <div class="flex items-center justify-between gap-2 mb-5">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl animate-float inline-block">🍓</span>
+        <!-- عنوان اپ و نشان وضعیت همگام‌سازی -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div class="flex items-center gap-2.5">
+            <span class="text-3xl animate-float inline-block select-none">🍓</span>
             <div>
-              <h1 class="text-lg sm:text-xl font-extrabold text-cocoa-main leading-tight">توت‌فرنگی‌گرام</h1>
+              <h1 class="text-xl font-extrabold text-cocoa-main leading-tight">توت‌فرنگی‌گرام</h1>
               <p class="text-xs text-cocoa-light">ثبت ساعات اینستاگرام علیسینا و دایانا</p>
             </div>
           </div>
-          <div class="text-left">
-            <div id="today-shamsi" class="text-xs sm:text-sm font-bold text-strawberry-dark bg-strawberry-light px-3 py-1.5 rounded-2xl border border-strawberry-pastel/70">
-              ...
-            </div>
-            <div id="sync-status" class="text-[11px] text-cocoa-light mt-1 flex items-center justify-end gap-1">
-              <span class="w-2 h-2 rounded-full bg-amber-400 inline-block" id="sync-dot"></span>
-              <span id="sync-text">در حال اتصال...</span>
-            </div>
+
+          <!-- وضعیت اتصال زنده به Supabase -->
+          <div id="sync-pill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 transition-colors">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse-dot"></span>
+            <span id="sync-text">در حال اتصال...</span>
+            <button id="sync-retry-btn" onclick="retrySupabaseSync()" class="hidden mr-1 px-2 py-0.5 rounded-full bg-red-500 text-white text-[10px] hover:bg-red-600 transition">تلاش مجدد</button>
           </div>
         </div>
 
-        <!-- انتخاب کاربر فعال با آواتارهای دایره‌ای -->
-        <p class="text-center text-xs text-cocoa-light mb-3">روی عکس خودت بزن تا ساعتت رو ثبت کنی 👇</p>
+        <p class="text-center text-xs text-cocoa-light mb-3">روی عکس خودت بزن تا ساعتت رو ثبت کنی ✨</p>
 
-        <div class="grid grid-cols-2 gap-4">
-          <!-- کارت آواتار علیسینا -->
-          <div id="avatar-card-alisina" onclick="selectUser('alisina')" class="cursor-pointer group relative flex flex-col items-center p-3 rounded-3xl border-2 transition-all duration-200 bg-leaf-light/40 border-leaf-pastel hover:bg-leaf-light/70">
-            <!-- تیک انتخاب‌شده -->
-            <div id="check-alisina" class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-leaf-main text-white flex items-center justify-center shadow-sm transition-transform duration-200 scale-100">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            </div>
+        <!-- آواتارهای دایره‌ای کنار هم -->
+        <div class="grid grid-cols-2 gap-3.5">
+          <!-- کارت علیسینا -->
+          <div id="profile-card-alisina" onclick="selectUser('alisina')" class="cursor-pointer group relative flex flex-col items-center p-3.5 rounded-3xl border-2 transition-all duration-200 bg-strawberry-light/60 border-strawberry-main shadow-soft">
+            <span id="badge-alisina" class="absolute -top-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-strawberry-main text-white shadow-sm transition-transform duration-200 scale-100">انتخاب شده ✓</span>
 
-            <!-- قاب دایره‌ای آواتار -->
-            <div class="relative">
-              <div id="ring-alisina" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-leaf-main to-strawberry-main shadow-md transition-transform duration-200 group-hover:scale-105">
+            <div class="relative mt-1">
+              <div id="ring-alisina" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-strawberry-main to-strawberry-soft shadow-md transition-transform duration-200 group-hover:scale-105">
                 <div class="w-full h-full rounded-full overflow-hidden bg-cream flex items-center justify-center">
-                  <img
-                    id="img-alisina"
-                    src="ChatGPT Image Feb 20, 2026, 03_49_31 PM.png"
-                    alt="علیسینا"
-                    class="w-full h-full object-cover"
-                    onerror="this.style.display='none'; document.getElementById('svg-alisina').style.display='flex';"
-                  />
-                  <!-- آواتار جایگزین گوگولی توت‌فرنگی پسر در صورت عدم بارگذاری تصویر محلی -->
-                  <div id="svg-alisina" style="display:none;" class="w-full h-full items-center justify-center bg-cream p-1">
+                  <img id="img-alisina" src="" alt="علیسینا" class="hidden w-full h-full object-cover" />
+                  <!-- آواتار پیش‌فرض گوگولی توت‌فرنگی پسر -->
+                  <div id="svg-alisina" class="w-full h-full flex items-center justify-center bg-cream p-1">
                     <svg viewBox="0 0 120 120" class="w-full h-full">
-                      <path d="M60 18 C72 8, 86 14, 82 26 C92 22, 98 30, 88 38 C76 34, 66 34, 60 36 C54 34, 44 34, 32 38 C22 30, 28 22, 38 26 C34 14, 48 8, 60 18 Z" fill="#A8D5BA" stroke="#4A352F" stroke-width="3" stroke-linejoin="round"/>
-                      <ellipse cx="60" cy="70" rx="42" ry="38" fill="#FF9E9E" stroke="#4A352F" stroke-width="3.5"/>
-                      <circle cx="32" cy="78" r="2.5" fill="#FFF3B0"/><circle cx="88" cy="78" r="2.5" fill="#FFF3B0"/>
-                      <circle cx="45" cy="96" r="2.5" fill="#FFF3B0"/><circle cx="75" cy="96" r="2.5" fill="#FFF3B0"/>
-                      <circle cx="60" cy="64" r="26" fill="#FFE5D4"/>
-                      <path d="M32 58 C30 34, 52 26, 70 30 C86 34, 92 48, 88 60 C82 50, 74 44, 60 44 C46 44, 38 50, 32 58 Z" fill="#5C3D31" stroke="#4A352F" stroke-width="2.5"/>
-                      <circle cx="49" cy="63" r="3.5" fill="#4A352F"/><circle cx="71" cy="63" r="3.5" fill="#4A352F"/>
-                      <ellipse cx="42" cy="70" rx="4.5" ry="2.8" fill="#FF8FA3" opacity="0.65"/>
-                      <ellipse cx="78" cy="70" rx="4.5" ry="2.8" fill="#FF8FA3" opacity="0.65"/>
-                      <path d="M53 73 Q60 79 67 73" fill="none" stroke="#4A352F" stroke-width="2.8" stroke-linecap="round"/>
-                      <path d="M40 78 Q60 92 80 78" fill="none" stroke="#4A352F" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round"/>
+                      <path d="M60 17 C72 7, 86 13, 82 25 C92 21, 98 29, 88 37 C76 33, 66 33, 60 35 C54 33, 44 33, 32 37 C22 29, 28 21, 38 25 C34 13, 48 7, 60 17 Z" fill="#8FD19E" stroke="#4A2E2B" stroke-width="3" stroke-linejoin="round"/>
+                      <ellipse cx="60" cy="70" rx="42" ry="38" fill="#FF8FA3" stroke="#4A2E2B" stroke-width="3.5"/>
+                      <circle cx="32" cy="78" r="2.6" fill="#FFF3B0"/><circle cx="88" cy="78" r="2.6" fill="#FFF3B0"/>
+                      <circle cx="44" cy="96" r="2.6" fill="#FFF3B0"/><circle cx="76" cy="96" r="2.6" fill="#FFF3B0"/>
+                      <circle cx="60" cy="64" r="26" fill="#FFE6D5"/>
+                      <path d="M31 58 C29 33, 52 25, 71 29 C87 33, 93 48, 89 60 C83 50, 74 44, 60 44 C46 44, 37 50, 31 58 Z" fill="#5D3A2E" stroke="#4A2E2B" stroke-width="2.5"/>
+                      <circle cx="49" cy="63" r="3.6" fill="#4A2E2B"/><circle cx="71" cy="63" r="3.6" fill="#4A2E2B"/>
+                      <ellipse cx="41" cy="70" rx="4.8" ry="2.8" fill="#FF5C77" opacity="0.55"/>
+                      <ellipse cx="79" cy="70" rx="4.8" ry="2.8" fill="#FF5C77" opacity="0.55"/>
+                      <path d="M53 73 Q60 79 67 73" fill="none" stroke="#4A2E2B" stroke-width="2.8" stroke-linecap="round"/>
                     </svg>
                   </div>
                 </div>
               </div>
 
-              <!-- دکمه کوچک دوربین برای تغییر عکس -->
-              <button
-                type="button"
-                onclick="event.stopPropagation(); triggerAvatarUpload('alisina');"
-                title="تغییر عکس علیسینا"
-                class="absolute bottom-0 left-0 w-8 h-8 rounded-full bg-white text-cocoa-main border border-leaf-pastel shadow-sm flex items-center justify-center hover:bg-leaf-light transition-colors"
-              >
+              <!-- دکمه تغییر عکس علیسینا -->
+              <button type="button" onclick="event.stopPropagation(); triggerAvatarUpload('alisina');" title="آپلود عکس علیسینا" class="absolute bottom-0 left-0 w-8 h-8 rounded-full bg-white text-cocoa-main border border-blush shadow-sm flex items-center justify-center hover:bg-strawberry-light active:scale-95 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
                   <circle cx="12" cy="13" r="3"/>
@@ -195,54 +178,39 @@
               </button>
             </div>
 
-            <span class="mt-2.5 font-bold text-base text-cocoa-main">علیسینا</span>
-            <span class="text-[11px] text-leaf-dark font-medium">Alisina 🌿</span>
+            <span class="mt-2.5 font-extrabold text-base text-cocoa-main">علیسینا</span>
+            <span class="text-[11px] text-strawberry-dark font-medium">Alisina 🍓</span>
           </div>
 
-          <!-- کارت آواتار دایانا -->
-          <div id="avatar-card-dayana" onclick="selectUser('dayana')" class="cursor-pointer group relative flex flex-col items-center p-3 rounded-3xl border-2 transition-all duration-200 bg-white border-transparent hover:bg-strawberry-light/50">
-            <!-- تیک انتخاب‌شده -->
-            <div id="check-dayana" class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-strawberry-main text-white flex items-center justify-center shadow-sm transition-transform duration-200 scale-0">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            </div>
+          <!-- کارت دایانا -->
+          <div id="profile-card-dayana" onclick="selectUser('dayana')" class="cursor-pointer group relative flex flex-col items-center p-3.5 rounded-3xl border-2 transition-all duration-200 bg-white border-blush/60 hover:bg-berry-light/40">
+            <span id="badge-dayana" class="absolute -top-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-berry-main text-white shadow-sm transition-transform duration-200 scale-0">انتخاب شده ✓</span>
 
-            <!-- قاب دایره‌ای آواتار -->
-            <div class="relative">
-              <div id="ring-dayana" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-strawberry-pastel shadow-md transition-transform duration-200 group-hover:scale-105">
+            <div class="relative mt-1">
+              <div id="ring-dayana" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-blush shadow-sm transition-transform duration-200 group-hover:scale-105">
                 <div class="w-full h-full rounded-full overflow-hidden bg-cream flex items-center justify-center">
-                  <img
-                    id="img-dayana"
-                    src="ChatGPT Image Feb 20, 2026, 03_49_19 PM.png"
-                    alt="دایانا"
-                    class="w-full h-full object-cover"
-                    onerror="this.style.display='none'; document.getElementById('svg-dayana').style.display='flex';"
-                  />
-                  <!-- آواتار جایگزین گوگولی توت‌فرنگی دختر در صورت عدم بارگذاری تصویر محلی -->
-                  <div id="svg-dayana" style="display:none;" class="w-full h-full items-center justify-center bg-cream p-1">
+                  <img id="img-dayana" src="" alt="دایانا" class="hidden w-full h-full object-cover" />
+                  <!-- آواتار پیش‌فرض گوگولی توت‌فرنگی دختر -->
+                  <div id="svg-dayana" class="w-full h-full flex items-center justify-center bg-cream p-1">
                     <svg viewBox="0 0 120 120" class="w-full h-full">
-                      <path d="M60 18 C72 8, 86 14, 82 26 C92 22, 98 30, 88 38 C76 34, 66 34, 60 36 C54 34, 44 34, 32 38 C22 30, 28 22, 38 26 C34 14, 48 8, 60 18 Z" fill="#A8D5BA" stroke="#4A352F" stroke-width="3" stroke-linejoin="round"/>
-                      <ellipse cx="60" cy="70" rx="42" ry="38" fill="#FF8FA3" stroke="#4A352F" stroke-width="3.5"/>
-                      <circle cx="32" cy="78" r="2.5" fill="#FFF3B0"/><circle cx="88" cy="78" r="2.5" fill="#FFF3B0"/>
-                      <circle cx="45" cy="96" r="2.5" fill="#FFF3B0"/><circle cx="75" cy="96" r="2.5" fill="#FFF3B0"/>
-                      <circle cx="60" cy="64" r="25" fill="#FFE5D4"/>
-                      <path d="M28 66 C26 36, 44 26, 60 28 C76 26, 94 36, 92 66 C86 58, 82 48, 72 46 C64 52, 54 52, 46 46 C38 48, 34 58, 28 66 Z" fill="#634133" stroke="#4A352F" stroke-width="2.5"/>
-                      <circle cx="49" cy="64" r="4.2" fill="#4A352F"/><circle cx="47.5" cy="62.5" r="1.4" fill="#FFFFFF"/>
-                      <circle cx="71" cy="64" r="4.2" fill="#4A352F"/><circle cx="69.5" cy="62.5" r="1.4" fill="#FFFFFF"/>
-                      <ellipse cx="41" cy="71" rx="4.5" ry="2.8" fill="#FF8FA3" opacity="0.75"/>
-                      <ellipse cx="79" cy="71" rx="4.5" ry="2.8" fill="#FF8FA3" opacity="0.75"/>
-                      <path d="M54 73 Q60 79 66 73" fill="none" stroke="#4A352F" stroke-width="2.8" stroke-linecap="round"/>
+                      <path d="M60 17 C72 7, 86 13, 82 25 C92 21, 98 29, 88 37 C76 33, 66 33, 60 35 C54 33, 44 33, 32 37 C22 29, 28 21, 38 25 C34 13, 48 7, 60 17 Z" fill="#8FD19E" stroke="#4A2E2B" stroke-width="3" stroke-linejoin="round"/>
+                      <ellipse cx="60" cy="70" rx="42" ry="38" fill="#FF8FA3" stroke="#4A2E2B" stroke-width="3.5"/>
+                      <circle cx="32" cy="78" r="2.6" fill="#FFF3B0"/><circle cx="88" cy="78" r="2.6" fill="#FFF3B0"/>
+                      <circle cx="44" cy="96" r="2.6" fill="#FFF3B0"/><circle cx="76" cy="96" r="2.6" fill="#FFF3B0"/>
+                      <circle cx="60" cy="64" r="25" fill="#FFE6D5"/>
+                      <path d="M27 67 C25 36, 44 25, 60 27 C76 25, 95 36, 93 67 C86 58, 82 48, 72 46 C64 52, 54 52, 46 46 C38 48, 34 58, 27 67 Z" fill="#633D31" stroke="#4A2E2B" stroke-width="2.5"/>
+                      <circle cx="49" cy="64" r="4.3" fill="#4A2E2B"/><circle cx="47.5" cy="62.5" r="1.4" fill="#FFFFFF"/>
+                      <circle cx="71" cy="64" r="4.3" fill="#4A2E2B"/><circle cx="69.5" cy="62.5" r="1.4" fill="#FFFFFF"/>
+                      <ellipse cx="40" cy="71" rx="4.8" ry="2.8" fill="#FF5C77" opacity="0.65"/>
+                      <ellipse cx="80" cy="71" rx="4.8" ry="2.8" fill="#FF5C77" opacity="0.65"/>
+                      <path d="M54 73 Q60 79 66 73" fill="none" stroke="#4A2E2B" stroke-width="2.8" stroke-linecap="round"/>
                     </svg>
                   </div>
                 </div>
               </div>
 
-              <!-- دکمه کوچک دوربین برای تغییر عکس -->
-              <button
-                type="button"
-                onclick="event.stopPropagation(); triggerAvatarUpload('dayana');"
-                title="تغییر عکس دایانا"
-                class="absolute bottom-0 left-0 w-8 h-8 rounded-full bg-white text-cocoa-main border border-strawberry-pastel shadow-sm flex items-center justify-center hover:bg-strawberry-light transition-colors"
-              >
+              <!-- دکمه تغییر عکس دایانا -->
+              <button type="button" onclick="event.stopPropagation(); triggerAvatarUpload('dayana');" title="آپلود عکس دایانا" class="absolute bottom-0 left-0 w-8 h-8 rounded-full bg-white text-cocoa-main border border-blush shadow-sm flex items-center justify-center hover:bg-strawberry-light active:scale-95 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
                   <circle cx="12" cy="13" r="3"/>
@@ -250,211 +218,222 @@
               </button>
             </div>
 
-            <span class="mt-2.5 font-bold text-base text-cocoa-main">دایانا</span>
-            <span class="text-[11px] text-strawberry-dark font-medium">Dayana 🍓</span>
+            <span class="mt-2.5 font-extrabold text-base text-cocoa-main">دایانا</span>
+            <span class="text-[11px] text-berry-dark font-medium">Dayana 🌸</span>
           </div>
         </div>
 
-        <!-- اینپوت مخفی برای آپلود عکس جدید -->
         <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="handleAvatarFile(event)" />
       </div>
     </header>
 
-    <!-- ۲. بخش ثبت ساده ساعت امروز -->
-    <section class="bg-white/95 rounded-3xl p-5 shadow-cute border border-strawberry-pastel/60">
-      <!-- انتخاب تاریخ با دکمه‌های روز قبل و بعد -->
-      <div class="flex items-center justify-between bg-cream rounded-2xl p-2 border border-strawberry-pastel/40 mb-5">
-        <button onclick="changeDate(-1)" class="p-2 rounded-xl hover:bg-strawberry-light text-cocoa-main transition-colors" title="روز قبل">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    <!-- ۲. کارت ثبت ساعت روزانه -->
+    <section class="bg-white/95 rounded-3xl p-5 shadow-cute border border-blush">
+      <!-- ناوبری تاریخ شمسی -->
+      <div class="flex items-center justify-between gap-2 bg-cream rounded-2xl p-2 border border-blush/80 mb-5">
+        <button onclick="changeDate(-1)" class="px-3 py-2 rounded-xl bg-white border border-blush/70 hover:bg-strawberry-light text-xs font-bold text-cocoa-main active:scale-95 transition">
+          روز قبل
         </button>
 
-        <div class="text-center">
-          <div id="selected-date-label" class="font-bold text-sm sm:text-base text-cocoa-main">امروز</div>
-          <div id="selected-date-sub" class="text-[11px] text-cocoa-light">...</div>
+        <div class="text-center flex-1">
+          <div id="selected-date-label" class="font-extrabold text-sm text-cocoa-main">...</div>
+          <button id="btn-go-today" onclick="goToToday()" class="hidden mt-0.5 text-[11px] font-bold text-strawberry-main hover:underline">بازگشت به امروز</button>
         </div>
 
-        <button id="btn-next-day" onclick="changeDate(1)" class="p-2 rounded-xl hover:bg-strawberry-light text-cocoa-main transition-colors disabled:opacity-30 disabled:cursor-not-allowed" title="روز بعد">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        <button id="btn-next-day" onclick="changeDate(1)" class="px-3 py-2 rounded-xl bg-white border border-blush/70 hover:bg-strawberry-light text-xs font-bold text-cocoa-main active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed">
+          روز بعد
         </button>
       </div>
 
-      <!-- عنوان فرد در حال ثبت -->
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm sm:text-base font-bold text-cocoa-main flex items-center gap-2">
-          <span>ثبت ساعت برای</span>
-          <span id="active-user-badge" class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-extrabold bg-leaf-light text-leaf-dark border border-leaf-pastel">علیسینا</span>
-        </h2>
-        <button onclick="setQuickTime(0)" class="text-xs text-cocoa-light hover:text-strawberry-dark underline">صفر کردن</button>
-      </div>
-
-      <!-- کنترل‌های ساده ساعت و دقیقه -->
+      <!-- استپرهای ساعت و دقیقه -->
       <div class="grid grid-cols-2 gap-3 mb-4">
         <!-- ساعت -->
-        <div class="bg-cream rounded-2xl p-3 border border-strawberry-pastel/40 flex flex-col items-center">
-          <span class="text-xs text-cocoa-light mb-2 font-medium">ساعت</span>
+        <div class="bg-cream rounded-2xl p-3.5 border border-blush/70 flex flex-col items-center">
+          <span class="text-xs text-cocoa-light mb-2 font-semibold">ساعت</span>
           <div class="flex items-center gap-3">
-            <button onclick="adjustTime('hours', -1)" class="w-9 h-9 rounded-xl bg-white border border-strawberry-pastel text-cocoa-main font-bold text-lg shadow-sm hover:bg-strawberry-light active:scale-95 transition">−</button>
+            <button onclick="adjustTime('hours', -1)" class="w-10 h-10 rounded-2xl bg-white border border-blush text-cocoa-main font-extrabold text-lg shadow-sm hover:bg-strawberry-light active:scale-90 transition">−</button>
             <input id="input-hours" type="number" min="0" max="23" value="1" oninput="sanitizeInputs()" class="w-12 text-center text-2xl font-extrabold text-cocoa-main bg-transparent focus:outline-none" />
-            <button onclick="adjustTime('hours', 1)" class="w-9 h-9 rounded-xl bg-white border border-strawberry-pastel text-cocoa-main font-bold text-lg shadow-sm hover:bg-strawberry-light active:scale-95 transition">+</button>
+            <button onclick="adjustTime('hours', 1)" class="w-10 h-10 rounded-2xl bg-white border border-blush text-cocoa-main font-extrabold text-lg shadow-sm hover:bg-strawberry-light active:scale-90 transition">+</button>
           </div>
         </div>
 
-        <!-- دقیقه -->
-        <div class="bg-cream rounded-2xl p-3 border border-strawberry-pastel/40 flex flex-col items-center">
-          <span class="text-xs text-cocoa-light mb-2 font-medium">دقیقه</span>
+        <!-- دقیقه (گام ۵ دقیقه‌ای) -->
+        <div class="bg-cream rounded-2xl p-3.5 border border-blush/70 flex flex-col items-center">
+          <span class="text-xs text-cocoa-light mb-2 font-semibold">دقیقه</span>
           <div class="flex items-center gap-3">
-            <button onclick="adjustTime('minutes', -10)" class="w-9 h-9 rounded-xl bg-white border border-strawberry-pastel text-cocoa-main font-bold text-lg shadow-sm hover:bg-strawberry-light active:scale-95 transition">−</button>
-            <input id="input-minutes" type="number" min="0" max="59" value="0" oninput="sanitizeInputs()" class="w-12 text-center text-2xl font-extrabold text-cocoa-main bg-transparent focus:outline-none" />
-            <button onclick="adjustTime('minutes', 10)" class="w-9 h-9 rounded-xl bg-white border border-strawberry-pastel text-cocoa-main font-bold text-lg shadow-sm hover:bg-strawberry-light active:scale-95 transition">+</button>
+            <button onclick="adjustTime('minutes', -5)" class="w-10 h-10 rounded-2xl bg-white border border-blush text-cocoa-main font-extrabold text-lg shadow-sm hover:bg-strawberry-light active:scale-90 transition">−</button>
+            <input id="input-minutes" type="number" min="0" max="55" step="5" value="0" oninput="sanitizeInputs()" class="w-12 text-center text-2xl font-extrabold text-cocoa-main bg-transparent focus:outline-none" />
+            <button onclick="adjustTime('minutes', 5)" class="w-10 h-10 rounded-2xl bg-white border border-blush text-cocoa-main font-extrabold text-lg shadow-sm hover:bg-strawberry-light active:scale-90 transition">+</button>
           </div>
         </div>
       </div>
 
-      <!-- دکمه‌های سریع -->
+      <!-- دکمه‌های آماده سریع -->
       <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
-        <button onclick="setQuickTime(30)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light/80 hover:bg-strawberry-pastel text-cocoa-main transition active:scale-95">۳۰ دقیقه</button>
-        <button onclick="setQuickTime(60)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light/80 hover:bg-strawberry-pastel text-cocoa-main transition active:scale-95">۱ ساعت</button>
-        <button onclick="setQuickTime(90)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light/80 hover:bg-strawberry-pastel text-cocoa-main transition active:scale-95">۱.۵ ساعت</button>
-        <button onclick="setQuickTime(120)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light/80 hover:bg-strawberry-pastel text-cocoa-main transition active:scale-95">۲ ساعت</button>
-        <button onclick="setQuickTime(180)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light/80 hover:bg-strawberry-pastel text-cocoa-main transition active:scale-95">۳ ساعت</button>
+        <button onclick="setQuickTime(30)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light hover:bg-strawberry-pastel text-cocoa-main active:scale-95 transition">۳۰ دقیقه</button>
+        <button onclick="setQuickTime(60)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light hover:bg-strawberry-pastel text-cocoa-main active:scale-95 transition">۱ ساعت</button>
+        <button onclick="setQuickTime(90)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light hover:bg-strawberry-pastel text-cocoa-main active:scale-95 transition">۱.۵ ساعت</button>
+        <button onclick="setQuickTime(120)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light hover:bg-strawberry-pastel text-cocoa-main active:scale-95 transition">۲ ساعت</button>
+        <button onclick="setQuickTime(180)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-strawberry-light hover:bg-strawberry-pastel text-cocoa-main active:scale-95 transition">۳ ساعت</button>
       </div>
 
-      <!-- دکمه ثبت -->
-      <button id="btn-save" onclick="saveDailyEntry()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-strawberry-main to-strawberry-dark text-white font-bold text-base shadow-md hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-        <span id="btn-save-text">ثبت ساعت 🍓</span>
+      <!-- دکمه اصلی ثبت -->
+      <button id="btn-save" onclick="saveDailyEntry()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-strawberry-main to-strawberry-soft text-white font-extrabold text-base shadow-md hover:shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-70">
+        <svg id="btn-save-spinner" class="hidden w-5 h-5 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+        </svg>
+        <span id="btn-save-text">ثبت برای علیسینا 🍓</span>
       </button>
     </section>
 
-    <!-- ۳. کارت وضعیت روزانه (مقایسه امروز / تاریخ انتخابی) -->
-    <section class="bg-white/95 rounded-3xl p-5 shadow-cute border border-strawberry-pastel/60">
+    <!-- ۳. کارت مقایسه روزانه (وضعیت امروز) -->
+    <section class="bg-white/95 rounded-3xl p-5 shadow-cute border border-blush">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="font-bold text-base text-cocoa-main flex items-center gap-1.5">
+        <h2 class="font-extrabold text-base text-cocoa-main flex items-center gap-1.5">
           <span>📊</span>
           <span id="daily-card-title">وضعیت امروز</span>
         </h2>
-        <span class="text-[11px] text-cocoa-light bg-cream px-2.5 py-1 rounded-full border border-strawberry-pastel/40">هدف روزانه: ۲ ساعت</span>
+        <span class="text-[11px] font-semibold text-mint-dark bg-mint-light px-2.5 py-1 rounded-full border border-mint-pastel">هدف روزانه: ۲ ساعت</span>
       </div>
 
-      <!-- بنر تاج کم‌مصرف‌ترین امروز -->
-      <div id="daily-winner-banner" class="hidden mb-4 bg-gradient-to-r from-amber-50 via-strawberry-light/70 to-amber-50 border border-amber-200/80 rounded-2xl px-4 py-2.5 text-center animate-pop">
-        <span class="text-sm font-bold text-cocoa-main" id="daily-winner-text">👑 ...</span>
+      <!-- بنر کم‌مصرف‌ترین امروز -->
+      <div id="daily-winner-banner" class="hidden mb-4 bg-gradient-to-r from-amber-50 via-strawberry-light to-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 text-center animate-pop">
+        <span id="daily-winner-text" class="text-sm font-bold text-cocoa-main">👑 کم‌مصرف‌ترین امروز</span>
       </div>
 
-      <!-- مقایسه کنار هم -->
       <div class="grid grid-cols-2 gap-3">
-        <!-- کارت علیسینا -->
-        <div class="bg-leaf-light/45 rounded-2xl p-3.5 border border-leaf-pastel/70 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-sm text-cocoa-main">علیسینا 🌿</span>
-            <span id="daily-crown-alisina" class="hidden text-lg" title="تاج کم‌مصرف‌ترین امروز">👑</span>
+        <!-- علیسینا -->
+        <div class="bg-strawberry-light/55 rounded-2xl p-3.5 border border-blush flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-bold text-sm text-cocoa-main">علیسینا 🍓</span>
+            <span id="daily-crown-alisina" class="hidden text-lg" title="کم‌مصرف‌ترین امروز">👑</span>
           </div>
-          <div id="daily-val-alisina" class="text-lg sm:text-xl font-extrabold text-leaf-dark mb-2">ثبت نشده</div>
-          <!-- نوار پیشرفت -->
-          <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-leaf-pastel/50">
-            <div id="daily-bar-alisina" class="h-full bg-leaf-main rounded-full transition-all duration-500" style="width: 0%"></div>
+          <div id="daily-val-alisina" class="text-base sm:text-lg font-extrabold text-strawberry-dark mb-2">ثبت نشده</div>
+          <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-blush">
+            <div id="daily-bar-alisina" class="h-full bg-strawberry-main rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
-          <div id="daily-pct-alisina" class="text-[11px] text-cocoa-light mt-1.5 text-left">۰٪ از هدف</div>
+          <div id="daily-pct-alisina" class="text-[11px] text-cocoa-light mt-1.5 text-left">هنوز ثبت نشده</div>
         </div>
 
-        <!-- کارت دایانا -->
-        <div class="bg-strawberry-light/55 rounded-2xl p-3.5 border border-strawberry-pastel/80 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-sm text-cocoa-main">دایانا 🍓</span>
-            <span id="daily-crown-dayana" class="hidden text-lg" title="تاج کم‌مصرف‌ترین امروز">👑</span>
+        <!-- دایانا -->
+        <div class="bg-berry-light/65 rounded-2xl p-3.5 border border-berry-pastel flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-bold text-sm text-cocoa-main">دایانا 🌸</span>
+            <span id="daily-crown-dayana" class="hidden text-lg" title="کم‌مصرف‌ترین امروز">👑</span>
           </div>
-          <div id="daily-val-dayana" class="text-lg sm:text-xl font-extrabold text-strawberry-dark mb-2">ثبت نشده</div>
-          <!-- نوار پیشرفت -->
-          <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-strawberry-pastel/60">
-            <div id="daily-bar-dayana" class="h-full bg-strawberry-main rounded-full transition-all duration-500" style="width: 0%"></div>
+          <div id="daily-val-dayana" class="text-base sm:text-lg font-extrabold text-berry-dark mb-2">ثبت نشده</div>
+          <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-berry-pastel">
+            <div id="daily-bar-dayana" class="h-full bg-berry-main rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
-          <div id="daily-pct-dayana" class="text-[11px] text-cocoa-light mt-1.5 text-left">۰٪ از هدف</div>
+          <div id="daily-pct-dayana" class="text-[11px] text-cocoa-light mt-1.5 text-left">هنوز ثبت نشده</div>
         </div>
       </div>
     </section>
 
-    <!-- ۴. بخش وضعیت هفتگی (۷ روز گذشته) -->
-    <section class="bg-white/95 rounded-3xl p-5 shadow-cute border border-strawberry-pastel/60 space-y-5">
+    <!-- ۴. کارت آمار ۷ روز اخیر -->
+    <section class="bg-white/95 rounded-3xl p-5 shadow-cute border border-blush space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="font-bold text-base text-cocoa-main flex items-center gap-1.5">
+        <h2 class="font-extrabold text-base text-cocoa-main flex items-center gap-1.5">
           <span>🗓️</span>
-          <span>وضعیت ۷ روز گذشته</span>
+          <span>آمار ۷ روز اخیر</span>
         </h2>
-        <div class="flex items-center gap-3 text-[11px] font-medium">
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-leaf-main inline-block"></span>علیسینا</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-strawberry-main inline-block"></span>دایانا</span>
+        <div class="flex items-center gap-3 text-[11px] font-semibold">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-strawberry-main inline-block"></span>علیسینا</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-berry-main inline-block"></span>دایانا</span>
         </div>
       </div>
 
       <!-- نشان قهرمان هفته -->
-      <div id="weekly-winner-banner" class="hidden bg-gradient-to-r from-leaf-light via-cream to-strawberry-light border border-strawberry-pastel rounded-2xl px-4 py-3 text-center animate-pop">
-        <div class="text-xs text-cocoa-light mb-0.5">کم‌مصرف‌ترین این هفته</div>
-        <div id="weekly-winner-text" class="text-sm sm:text-base font-extrabold text-cocoa-main">قهرمان هفته 🍓🏆</div>
+      <div id="weekly-winner-banner" class="hidden bg-gradient-to-r from-mint-light via-cream to-strawberry-light border border-mint-pastel rounded-2xl px-4 py-3 text-center animate-pop">
+        <div id="weekly-winner-text" class="text-sm sm:text-base font-extrabold text-cocoa-main">🍓🏆 قهرمان هفته</div>
       </div>
 
-      <!-- دو کارت خلاصه هفتگی -->
+      <!-- مجموع و میانگین هفتگی -->
       <div class="grid grid-cols-2 gap-3">
-        <div class="bg-cream rounded-2xl p-3.5 border border-leaf-pastel/70">
+        <div class="bg-cream rounded-2xl p-3.5 border border-blush">
           <div class="text-xs text-cocoa-light mb-1">مجموع هفته علیسینا</div>
-          <div id="week-total-alisina" class="text-base sm:text-lg font-extrabold text-leaf-dark">۰ دقیقه</div>
+          <div id="week-total-alisina" class="text-base font-extrabold text-strawberry-dark">۰ دقیقه</div>
           <div id="week-avg-alisina" class="text-[11px] text-cocoa-light mt-1">میانگین: ۰ دقیقه / روز</div>
         </div>
 
-        <div class="bg-cream rounded-2xl p-3.5 border border-strawberry-pastel/80">
+        <div class="bg-cream rounded-2xl p-3.5 border border-berry-pastel">
           <div class="text-xs text-cocoa-light mb-1">مجموع هفته دایانا</div>
-          <div id="week-total-dayana" class="text-base sm:text-lg font-extrabold text-strawberry-dark">۰ دقیقه</div>
+          <div id="week-total-dayana" class="text-base font-extrabold text-berry-dark">۰ دقیقه</div>
           <div id="week-avg-dayana" class="text-[11px] text-cocoa-light mt-1">میانگین: ۰ دقیقه / روز</div>
         </div>
       </div>
 
-      <!-- نمودار میله‌ای ساده و گوگولی ۷ روز گذشته -->
-      <div class="bg-cream/80 rounded-2xl p-4 border border-strawberry-pastel/40">
-        <div id="weekly-chart" class="h-44 flex items-end justify-between gap-2 pt-4">
-          <!-- میله‌ها با جاوااسکریپت رندر می‌شوند -->
-        </div>
-      </div>
-
-      <!-- لیست کوتاه و مرتب ۷ روز اخیر با امکان ویرایش -->
-      <div>
-        <h3 class="text-xs font-bold text-cocoa-light mb-2.5 px-1">تاریخچه ۷ روز اخیر (برای ویرایش روی هر روز بزنید)</h3>
-        <div id="weekly-history-list" class="space-y-2">
-          <!-- ردیف‌ها با جاوااسکریپت رندر می‌شوند -->
-        </div>
+      <!-- نمودار میله‌ای ۷ روز اخیر -->
+      <div class="bg-cream rounded-2xl p-4 border border-blush/80">
+        <div id="weekly-chart" class="h-44 flex items-end justify-between gap-2 pt-4"></div>
       </div>
     </section>
 
-    <footer class="text-center text-xs text-cocoa-light pt-2">
+    <!-- ۵. تاریخچه اخیر (۱۰ روز ثبت‌شده اخیر با امکان ویرایش و حذف) -->
+    <section class="bg-white/95 rounded-3xl p-5 shadow-cute border border-blush">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-extrabold text-base text-cocoa-main flex items-center gap-1.5">
+          <span>📝</span>
+          <span>تاریخچه اخیر</span>
+        </h2>
+        <span class="text-[11px] text-cocoa-light">برای ویرایش روی هر ردیف بزنید</span>
+      </div>
+
+      <div id="history-list" class="space-y-2.5">
+        <div class="text-center text-xs text-cocoa-light py-6">هنوز ساعتی ثبت نشده 🍓</div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-cocoa-light pt-1">
       ساخته شده با عشق و توت‌فرنگی 🍓 برای علیسینا و دایانا
     </footer>
   </main>
 
-  <!-- اسکریپت اصلی اپلیکیشن + همگام‌سازی Firebase Firestore -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    // =====================================================
+    // تنظیمات Supabase (مقادیر دقیق پروژه شما)
+    // =====================================================
+    const SUPABASE_URL = 'https://dkagcvpvyblkyxpxsinu.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_SXpRde4dapA2UX1g3zg47w_-T7zftp3';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // ==========================================
-    // وضعیت (State) اصلی اپلیکیشن
-    // ==========================================
-    const DAILY_GOAL_MINUTES = 120; // هدف روزانه: ۲ ساعت
+    // =====================================================
+    // وضعیت (State) اپلیکیشن و حافظه کش محلی
+    // =====================================================
+    const DAILY_GOAL_MINUTES = 120;
+    const CACHE_LOGS_KEY = 'strawberry_gram_logs_v2';
+    const CACHE_AVATARS_KEY = 'strawberry_gram_avatars_v2';
+
     let activeUser = 'alisina'; // 'alisina' | 'dayana'
-    let selectedDateKey = getLocalDateKey(new Date()); // YYYY-MM-DD
+    let selectedDateKey = getLocalDateKey(new Date());
     let uploadTargetUser = null;
+    let realtimeChannel = null;
 
-    // داده‌ها در حافظه (همگام‌سازی زنده با Firestore)
-    let logsMap = {}; // { 'YYYY-MM-DD': { date, alisina: number|null, dayana: number|null } }
-    let avatarsData = { alisina: null, dayana: null };
+    // ساختار logsMap: { 'YYYY-MM-DD': { alisina: number|null, dayana: number|null } }
+    let logsMap = loadLocalCache(CACHE_LOGS_KEY, {});
+    let avatarsData = loadLocalCache(CACHE_AVATARS_KEY, { alisina: null, dayana: null });
 
-    // متغیرهای Firebase
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let isFirebaseReady = false;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'strawberry-insta-tracker';
+    function loadLocalCache(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
 
-    // ==========================================
-    // توابع کمکی تاریخ و فرمت فارسی
-    // ==========================================
+    function saveLocalCache(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('localStorage full or unavailable:', e);
+      }
+    }
+
+    // =====================================================
+    // توابع کمکی تاریخ شمسی و اعداد فارسی
+    // =====================================================
     function getLocalDateKey(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -467,8 +446,8 @@
       return new Date(y, m - 1, d);
     }
 
-    function toPersianDigits(str) {
-      return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    function toPersianDigits(val) {
+      return String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
     }
 
     function formatShamsiFull(dateObj) {
@@ -503,9 +482,7 @@
     }
 
     function formatDuration(minutes) {
-      if (minutes === null || minutes === undefined || Number.isNaN(minutes)) {
-        return 'ثبت نشده';
-      }
+      if (minutes === null || minutes === undefined || Number.isNaN(minutes)) return 'ثبت نشده';
       if (minutes === 0) return '۰ دقیقه';
       const h = Math.floor(minutes / 60);
       const m = minutes % 60;
@@ -524,7 +501,7 @@
       return `${toPersianDigits(m)}د`;
     }
 
-    // نمایش اعلان لطیف (Toast) بدون alert
+    // نمایش Toast بدون alert
     let toastTimer = null;
     function showToast(text, icon = '🍓') {
       const toast = document.getElementById('toast');
@@ -532,86 +509,201 @@
       document.getElementById('toast-icon').textContent = icon;
       toast.classList.remove('opacity-0', '-translate-y-3');
       toast.classList.add('opacity-100', 'translate-y-0');
-
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0', '-translate-y-3');
         toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
+      }, 2500);
     }
 
-    function updateSyncUI(status, text) {
+    // به‌روزرسانی نشان وضعیت همگام‌سازی زنده
+    function setSyncStatus(state) {
+      const pill = document.getElementById('sync-pill');
       const dot = document.getElementById('sync-dot');
-      const label = document.getElementById('sync-text');
-      label.textContent = text;
-      dot.className = 'w-2 h-2 rounded-full inline-block ' + (
-        status === 'online' ? 'bg-leaf-main' :
-        status === 'local' ? 'bg-strawberry-main' : 'bg-amber-400'
-      );
+      const text = document.getElementById('sync-text');
+      const retryBtn = document.getElementById('sync-retry-btn');
+
+      if (state === 'live') {
+        pill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-mint-light text-mint-dark border border-mint-pastel transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-mint-dark animate-pulse-dot';
+        text.textContent = 'همگام‌سازی زنده فعال 🍓';
+        retryBtn.classList.add('hidden');
+      } else if (state === 'connecting') {
+        pill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse-dot';
+        text.textContent = 'در حال اتصال...';
+        retryBtn.classList.add('hidden');
+      } else {
+        pill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200 transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-red-500';
+        text.textContent = 'آفلاین';
+        retryBtn.classList.remove('hidden');
+      }
     }
 
-    // ==========================================
-    // تعاملات کاربری (در دسترس window)
-    // ==========================================
-    window.selectUser = function(user) {
+    // =====================================================
+    // ارتباط با Supabase (دریافت، ذخیره، حذف، ریل‌تایم)
+    // =====================================================
+    async function fetchAllFromSupabase() {
+      setSyncStatus('connecting');
+      try {
+        const [logsRes, profilesRes] = await Promise.all([
+          sb.from('insta_logs').select('*'),
+          sb.from('app_profiles').select('*')
+        ]);
+
+        if (logsRes.error) throw logsRes.error;
+        if (profilesRes.error) throw profilesRes.error;
+
+        // تبدیل ردیف‌های insta_logs به logsMap
+        const freshLogs = {};
+        (logsRes.data || []).forEach(row => {
+          if (!freshLogs[row.date_key]) {
+            freshLogs[row.date_key] = { alisina: null, dayana: null };
+          }
+          if (row.user_id === 'alisina' || row.user_id === 'dayana') {
+            freshLogs[row.date_key][row.user_id] = row.minutes;
+          }
+        });
+        logsMap = freshLogs;
+        saveLocalCache(CACHE_LOGS_KEY, logsMap);
+
+        // اعمال عکس‌های پروفایل از app_profiles
+        (profilesRes.data || []).forEach(p => {
+          if ((p.user_id === 'alisina' || p.user_id === 'dayana') && p.avatar_url) {
+            avatarsData[p.user_id] = p.avatar_url;
+          }
+        });
+        saveLocalCache(CACHE_AVATARS_KEY, avatarsData);
+
+        applyAvatarsUI();
+        renderAll();
+        loadInputsForSelectedDate();
+        setSyncStatus('live');
+      } catch (err) {
+        console.error('Supabase fetch error:', err);
+        setSyncStatus('offline');
+      }
+    }
+
+    function subscribeRealtime() {
+      if (realtimeChannel) {
+        sb.removeChannel(realtimeChannel);
+      }
+
+      realtimeChannel = sb
+        .channel('strawberry-gram-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'insta_logs' }, (payload) => {
+          if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
+            const row = payload.new;
+            if (!logsMap[row.date_key]) {
+              logsMap[row.date_key] = { alisina: null, dayana: null };
+            }
+            logsMap[row.date_key][row.user_id] = row.minutes;
+          } else if (payload.eventType === 'DELETE') {
+            const oldId = payload.old?.id || '';
+            const parts = oldId.split('_');
+            if (parts.length === 2) {
+              const [dKey, uId] = parts;
+              if (logsMap[dKey]) {
+                logsMap[dKey][uId] = null;
+                if (logsMap[dKey].alisina === null && logsMap[dKey].dayana === null) {
+                  delete logsMap[dKey];
+                }
+              }
+            } else {
+              fetchAllFromSupabase();
+              return;
+            }
+          }
+          saveLocalCache(CACHE_LOGS_KEY, logsMap);
+          renderAll();
+          loadInputsForSelectedDate();
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'app_profiles' }, (payload) => {
+          const row = payload.new;
+          if (row && (row.user_id === 'alisina' || row.user_id === 'dayana') && row.avatar_url) {
+            avatarsData[row.user_id] = row.avatar_url;
+            saveLocalCache(CACHE_AVATARS_KEY, avatarsData);
+            applyAvatarsUI();
+          }
+        })
+        .subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            setSyncStatus('live');
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            setSyncStatus('offline');
+          }
+        });
+    }
+
+    function retrySupabaseSync() {
+      fetchAllFromSupabase();
+      subscribeRealtime();
+    }
+
+    // =====================================================
+    // تعاملات کاربری (انتخاب پروفایل، تاریخ، ثبت، حذف، عکس)
+    // =====================================================
+    function selectUser(user) {
       activeUser = user;
       const isAlisina = user === 'alisina';
 
-      // به‌روزرسانی استایل کارت‌ها و تیک
-      const cardA = document.getElementById('avatar-card-alisina');
-      const cardD = document.getElementById('avatar-card-dayana');
-      const checkA = document.getElementById('check-alisina');
-      const checkD = document.getElementById('check-dayana');
+      const cardA = document.getElementById('profile-card-alisina');
+      const cardD = document.getElementById('profile-card-dayana');
+      const badgeA = document.getElementById('badge-alisina');
+      const badgeD = document.getElementById('badge-dayana');
       const ringA = document.getElementById('ring-alisina');
       const ringD = document.getElementById('ring-dayana');
-      const badge = document.getElementById('active-user-badge');
+      const saveText = document.getElementById('btn-save-text');
 
       if (isAlisina) {
-        cardA.className = 'cursor-pointer group relative flex flex-col items-center p-3 rounded-3xl border-2 transition-all duration-200 bg-leaf-light/55 border-leaf-main shadow-soft';
-        cardD.className = 'cursor-pointer group relative flex flex-col items-center p-3 rounded-3xl border-2 transition-all duration-200 bg-white border-transparent hover:bg-strawberry-light/50';
-        checkA.classList.replace('scale-0', 'scale-100');
-        checkD.classList.replace('scale-100', 'scale-0');
-        ringA.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-leaf-main to-strawberry-main shadow-md transition-transform duration-200 group-hover:scale-105';
-        ringD.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-strawberry-pastel/70 shadow-sm transition-transform duration-200 group-hover:scale-105';
-        badge.textContent = 'علیسینا 🌿';
-        badge.className = 'px-3 py-0.5 rounded-full text-xs sm:text-sm font-extrabold bg-leaf-light text-leaf-dark border border-leaf-pastel';
+        cardA.className = 'cursor-pointer group relative flex flex-col items-center p-3.5 rounded-3xl border-2 transition-all duration-200 bg-strawberry-light/60 border-strawberry-main shadow-soft';
+        cardD.className = 'cursor-pointer group relative flex flex-col items-center p-3.5 rounded-3xl border-2 transition-all duration-200 bg-white border-blush/60 hover:bg-berry-light/40';
+        badgeA.classList.replace('scale-0', 'scale-100');
+        badgeD.classList.replace('scale-100', 'scale-0');
+        ringA.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-strawberry-main to-strawberry-soft shadow-md transition-transform duration-200 group-hover:scale-105';
+        ringD.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-blush shadow-sm transition-transform duration-200 group-hover:scale-105';
+        saveText.textContent = 'ثبت برای علیسینا 🍓';
       } else {
-        cardD.className = 'cursor-pointer group relative flex flex-col items-center p-3 rounded-3xl border-2 transition-all duration-200 bg-strawberry-light/70 border-strawberry-main shadow-soft';
-        cardA.className = 'cursor-pointer group relative flex flex-col items-center p-3 rounded-3xl border-2 transition-all duration-200 bg-white border-transparent hover:bg-leaf-light/40';
-        checkD.classList.replace('scale-0', 'scale-100');
-        checkA.classList.replace('scale-100', 'scale-0');
-        ringD.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-strawberry-main to-strawberry-dark shadow-md transition-transform duration-200 group-hover:scale-105';
-        ringA.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-leaf-pastel/70 shadow-sm transition-transform duration-200 group-hover:scale-105';
-        badge.textContent = 'دایانا 🍓';
-        badge.className = 'px-3 py-0.5 rounded-full text-xs sm:text-sm font-extrabold bg-strawberry-light text-strawberry-dark border border-strawberry-pastel';
+        cardD.className = 'cursor-pointer group relative flex flex-col items-center p-3.5 rounded-3xl border-2 transition-all duration-200 bg-berry-light/70 border-berry-main shadow-soft';
+        cardA.className = 'cursor-pointer group relative flex flex-col items-center p-3.5 rounded-3xl border-2 transition-all duration-200 bg-white border-blush/60 hover:bg-strawberry-light/40';
+        badgeD.classList.replace('scale-0', 'scale-100');
+        badgeA.classList.replace('scale-100', 'scale-0');
+        ringD.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-berry-main to-strawberry-soft shadow-md transition-transform duration-200 group-hover:scale-105';
+        ringA.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-blush shadow-sm transition-transform duration-200 group-hover:scale-105';
+        saveText.textContent = 'ثبت برای دایانا 🍓';
       }
 
       loadInputsForSelectedDate();
-    };
+    }
 
-    window.changeDate = function(deltaDays) {
-      const current = parseDateKey(selectedDateKey);
-      current.setDate(current.getDate() + deltaDays);
+    function changeDate(deltaDays) {
+      const d = parseDateKey(selectedDateKey);
+      d.setDate(d.getDate() + deltaDays);
+      const nextKey = getLocalDateKey(d);
       const todayKey = getLocalDateKey(new Date());
-      const nextKey = getLocalDateKey(current);
-
-      // اجازه ندهیم به آینده برود
       if (nextKey > todayKey) return;
-
       selectedDateKey = nextKey;
       renderAll();
       loadInputsForSelectedDate();
-    };
+    }
 
-    window.jumpToDate = function(dateKey) {
+    function goToToday() {
+      selectedDateKey = getLocalDateKey(new Date());
+      renderAll();
+      loadInputsForSelectedDate();
+    }
+
+    function jumpToDate(dateKey) {
       selectedDateKey = dateKey;
       renderAll();
       loadInputsForSelectedDate();
       window.scrollTo({ top: 180, behavior: 'smooth' });
       showToast('تاریخ برای ویرایش انتخاب شد', '✏️');
-    };
+    }
 
-    window.adjustTime = function(type, delta) {
+    function adjustTime(type, delta) {
       const hEl = document.getElementById('input-hours');
       const mEl = document.getElementById('input-minutes');
       let h = parseInt(hEl.value || '0', 10);
@@ -621,16 +713,16 @@
         h = Math.max(0, Math.min(23, h + delta));
       } else {
         let total = h * 60 + m + delta;
-        total = Math.max(0, Math.min(23 * 60 + 59, total));
+        total = Math.max(0, Math.min(23 * 60 + 55, total));
         h = Math.floor(total / 60);
         m = total % 60;
       }
 
       hEl.value = h;
       mEl.value = m;
-    };
+    }
 
-    window.sanitizeInputs = function() {
+    function sanitizeInputs() {
       const hEl = document.getElementById('input-hours');
       const mEl = document.getElementById('input-minutes');
       let h = parseInt(hEl.value || '0', 10);
@@ -641,12 +733,12 @@
       if (m > 59) m = 59;
       hEl.value = h;
       mEl.value = m;
-    };
+    }
 
-    window.setQuickTime = function(totalMinutes) {
+    function setQuickTime(totalMinutes) {
       document.getElementById('input-hours').value = Math.floor(totalMinutes / 60);
       document.getElementById('input-minutes').value = totalMinutes % 60;
-    };
+    }
 
     function loadInputsForSelectedDate() {
       const entry = logsMap[selectedDateKey];
@@ -660,64 +752,99 @@
       }
     }
 
-    // ذخیره ساعت روزانه در Firestore (و حافظه)
-    window.saveDailyEntry = async function() {
-      window.sanitizeInputs();
+    async function saveDailyEntry() {
+      sanitizeInputs();
       const h = parseInt(document.getElementById('input-hours').value || '0', 10);
       const m = parseInt(document.getElementById('input-minutes').value || '0', 10);
       const totalMinutes = h * 60 + m;
+      const id = `${selectedDateKey}_${activeUser}`;
 
       const btn = document.getElementById('btn-save');
-      const btnText = document.getElementById('btn-save-text');
+      const spinner = document.getElementById('btn-save-spinner');
       btn.disabled = true;
-      btnText.textContent = 'در حال ذخیره...';
+      spinner.classList.remove('hidden');
 
-      // به‌روزرسانی فوری در حافظه برای حس سرعت بالا
-      const existing = logsMap[selectedDateKey] || { date: selectedDateKey, alisina: null, dayana: null };
-      const updated = {
-        ...existing,
-        date: selectedDateKey,
-        [activeUser]: totalMinutes,
-        updatedAt: Date.now()
-      };
-      logsMap[selectedDateKey] = updated;
+      // آپدیت سریع در رابط کاربری
+      if (!logsMap[selectedDateKey]) {
+        logsMap[selectedDateKey] = { alisina: null, dayana: null };
+      }
+      logsMap[selectedDateKey][activeUser] = totalMinutes;
+      saveLocalCache(CACHE_LOGS_KEY, logsMap);
       renderAll();
 
       try {
-        if (isFirebaseReady && db && currentUser) {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'insta_logs', selectedDateKey);
-          await setDoc(docRef, updated, { merge: true });
-        }
+        const { error } = await sb
+          .from('insta_logs')
+          .upsert({
+            id,
+            date_key: selectedDateKey,
+            user_id: activeUser,
+            minutes: totalMinutes,
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'id' });
+
+        if (error) throw error;
         const nameFa = activeUser === 'alisina' ? 'علیسینا' : 'دایانا';
         showToast(`ساعت ${nameFa} (${formatDuration(totalMinutes)}) ثبت شد!`, '🍓');
       } catch (err) {
-        console.error('Error saving entry:', err);
-        showToast('خطا در ذخیره آنلاین، لطفاً دوباره تلاش کنید', '⚠️');
+        console.error('Supabase upsert error:', err);
+        setSyncStatus('offline');
+        showToast('خطا در ذخیره آنلاین، اتصال را بررسی کنید', '⚠️');
       } finally {
         btn.disabled = false;
-        btnText.textContent = 'ثبت ساعت 🍓';
+        spinner.classList.add('hidden');
       }
-    };
+    }
 
-    // تغییر عکس آواتار (فشرده‌سازی و ذخیره در Firestore)
-    window.triggerAvatarUpload = function(user) {
+    async function deleteDayLogs(event, dateKey) {
+      event.stopPropagation();
+      const idsToDelete = [];
+      if (logsMap[dateKey]?.alisina !== null && logsMap[dateKey]?.alisina !== undefined) {
+        idsToDelete.push(`${dateKey}_alisina`);
+      }
+      if (logsMap[dateKey]?.dayana !== null && logsMap[dateKey]?.dayana !== undefined) {
+        idsToDelete.push(`${dateKey}_dayana`);
+      }
+      if (idsToDelete.length === 0) return;
+
+      // حذف سریع از UI
+      delete logsMap[dateKey];
+      saveLocalCache(CACHE_LOGS_KEY, logsMap);
+      renderAll();
+      loadInputsForSelectedDate();
+
+      try {
+        for (const id of idsToDelete) {
+          const { error } = await sb.from('insta_logs').delete().eq('id', id);
+          if (error) throw error;
+        }
+        showToast('ثبت این روز حذف شد', '🗑️');
+      } catch (err) {
+        console.error('Supabase delete error:', err);
+        showToast('خطا در حذف آنلاین', '⚠️');
+        fetchAllFromSupabase();
+      }
+    }
+
+    // آپلود و فشرده‌سازی عکس پروفایل (240x240 JPEG) و ذخیره در app_profiles
+    function triggerAvatarUpload(user) {
       uploadTargetUser = user;
       const input = document.getElementById('avatar-file-input');
       input.value = '';
       input.click();
-    };
+    }
 
-    window.handleAvatarFile = function(event) {
+    function handleAvatarFile(event) {
       const file = event.target.files?.[0];
       if (!file || !uploadTargetUser) return;
 
+      const targetUser = uploadTargetUser;
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
         img.onload = async function() {
-          // کوچک‌سازی عکس به 240x240 برای سرعت بالا و حجم کم در Firestore
-          const canvas = document.createElement('canvas');
           const size = 240;
+          const canvas = document.createElement('canvas');
           canvas.width = size;
           canvas.height = size;
           const ctx = canvas.getContext('2d');
@@ -727,68 +854,69 @@
           const sy = (img.height - minDim) / 2;
           ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          avatarsData[uploadTargetUser] = dataUrl;
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          avatarsData[targetUser] = dataUrl;
+          saveLocalCache(CACHE_AVATARS_KEY, avatarsData);
           applyAvatarsUI();
 
           try {
-            if (isFirebaseReady && db && currentUser) {
-              const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'insta_profiles', 'avatars');
-              await setDoc(docRef, { [uploadTargetUser]: dataUrl }, { merge: true });
-            }
-            showToast('عکس پروفایل با موفقیت عوض شد!', '📸');
+            const { error } = await sb
+              .from('app_profiles')
+              .upsert({
+                user_id: targetUser,
+                name: targetUser === 'alisina' ? 'علیسینا' : 'دایانا',
+                avatar_url: dataUrl
+              }, { onConflict: 'user_id' });
+
+            if (error) throw error;
+            showToast('عکس پروفایل برای هر دو گوشی ذخیره شد!', '📸');
           } catch (err) {
-            console.error('Error saving avatar:', err);
-            showToast('خطا در ذخیره عکس', '⚠️');
+            console.error('Avatar upload error:', err);
+            showToast('خطا در ذخیره آنلاین عکس', '⚠️');
           }
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
-    };
+    }
 
     function applyAvatarsUI() {
       ['alisina', 'dayana'].forEach(u => {
+        const imgEl = document.getElementById(`img-${u}`);
+        const svgEl = document.getElementById(`svg-${u}`);
         if (avatarsData[u]) {
-          const imgEl = document.getElementById(`img-${u}`);
-          const svgEl = document.getElementById(`svg-${u}`);
           imgEl.src = avatarsData[u];
-          imgEl.style.display = 'block';
-          svgEl.style.display = 'none';
+          imgEl.classList.remove('hidden');
+          svgEl.classList.add('hidden');
+        } else {
+          imgEl.classList.add('hidden');
+          svgEl.classList.remove('hidden');
         }
       });
     }
 
-    // ==========================================
-    // رندر رابط کاربری (روزانه + هفتگی + نمودار)
-    // ==========================================
+    // =====================================================
+    // رندر بخش‌های رابط کاربری
+    // =====================================================
     function renderAll() {
-      renderDateHeader();
+      renderDateNavigation();
       renderDailyComparison();
-      renderWeeklySection();
+      renderWeeklyOverview();
+      renderHistoryList();
     }
 
-    function renderDateHeader() {
-      const today = new Date();
-      const todayKey = getLocalDateKey(today);
-      document.getElementById('today-shamsi').textContent = formatShamsiFull(today);
-
+    function renderDateNavigation() {
+      const todayKey = getLocalDateKey(new Date());
       const selDate = parseDateKey(selectedDateKey);
       const isToday = selectedDateKey === todayKey;
 
-      const yesterday = new Date(today);
-      yesterday.setDate(today.getDate() - 1);
-      const isYesterday = selectedDateKey === getLocalDateKey(yesterday);
+      document.getElementById('selected-date-label').textContent =
+        isToday ? `امروز — ${formatShamsiFull(selDate)}` : formatShamsiFull(selDate);
 
-      document.getElementById('selected-date-label').textContent = isToday
-        ? 'امروز'
-        : isYesterday
-          ? 'دیروز'
-          : formatShamsiFull(selDate);
-
-      document.getElementById('selected-date-sub').textContent = formatShamsiShort(selDate);
-      document.getElementById('daily-card-title').textContent = isToday ? 'وضعیت امروز' : `وضعیت ${formatShamsiShort(selDate)}`;
+      document.getElementById('btn-go-today').classList.toggle('hidden', isToday);
       document.getElementById('btn-next-day').disabled = isToday;
+      document.getElementById('daily-card-title').textContent =
+        isToday ? 'وضعیت امروز' : `وضعیت ${formatShamsiShort(selDate)}`;
     }
 
     function renderDailyComparison() {
@@ -800,15 +928,17 @@
       document.getElementById('daily-val-alisina').textContent = formatDuration(aMin);
       const aPct = aMin !== null ? Math.min(100, Math.round((aMin / DAILY_GOAL_MINUTES) * 100)) : 0;
       document.getElementById('daily-bar-alisina').style.width = `${aPct}%`;
-      document.getElementById('daily-pct-alisina').textContent = aMin !== null ? `${toPersianDigits(aPct)}٪ از هدف` : 'هنوز ثبت نشده';
+      document.getElementById('daily-pct-alisina').textContent =
+        aMin !== null ? `${toPersianDigits(aPct)}٪ از هدف` : 'هنوز ثبت نشده';
 
       // دایانا
       document.getElementById('daily-val-dayana').textContent = formatDuration(dMin);
       const dPct = dMin !== null ? Math.min(100, Math.round((dMin / DAILY_GOAL_MINUTES) * 100)) : 0;
       document.getElementById('daily-bar-dayana').style.width = `${dPct}%`;
-      document.getElementById('daily-pct-dayana').textContent = dMin !== null ? `${toPersianDigits(dPct)}٪ از هدف` : 'هنوز ثبت نشده';
+      document.getElementById('daily-pct-dayana').textContent =
+        dMin !== null ? `${toPersianDigits(dPct)}٪ از هدف` : 'هنوز ثبت نشده';
 
-      // تاج کم‌مصرف‌ترین امروز (فقط وقتی هر دو ثبت کرده باشند)
+      // تاج کم‌مصرف‌ترین امروز
       const banner = document.getElementById('daily-winner-banner');
       const winnerText = document.getElementById('daily-winner-text');
       const crownA = document.getElementById('daily-crown-alisina');
@@ -821,21 +951,21 @@
         banner.classList.remove('hidden');
         if (aMin < dMin) {
           crownA.classList.remove('hidden');
-          winnerText.textContent = 'تاج کم‌مصرف‌ترین امروز 👑: علیسینا! آفرین 🌿';
+          winnerText.textContent = '👑 کم‌مصرف‌ترین امروز: علیسینا! آفرین 🍓';
         } else if (dMin < aMin) {
           crownD.classList.remove('hidden');
-          winnerText.textContent = 'تاج کم‌مصرف‌ترین امروز 👑: دایانا! آفرین 🍓';
+          winnerText.textContent = '👑 کم‌مصرف‌ترین امروز: دایانا! آفرین 🌸';
         } else {
           crownA.classList.remove('hidden');
           crownD.classList.remove('hidden');
-          winnerText.textContent = 'تاج کم‌مصرف‌ترین امروز 👑: مساوی شدید! جفتتون عالی 🍓🌿';
+          winnerText.textContent = '👑 مساوی شدید! جفتتون عالی بودید 🍓🌸';
         }
       } else {
         banner.classList.add('hidden');
       }
     }
 
-    function renderWeeklySection() {
+    function renderWeeklyOverview() {
       const today = new Date();
       const days = [];
       for (let i = 6; i >= 0; i--) {
@@ -851,10 +981,9 @@
         });
       }
 
-      // محاسبه مجموع و میانگین
       let totalA = 0, countA = 0;
       let totalD = 0, countD = 0;
-      let maxVal = 60; // حداقل مقیاس نمودار ۱ ساعت
+      let maxVal = 60;
 
       days.forEach(day => {
         if (day.alisina !== null) {
@@ -877,141 +1006,95 @@
       document.getElementById('week-total-dayana').textContent = formatDuration(totalD);
       document.getElementById('week-avg-dayana').textContent = `میانگین: ${formatDuration(avgD)} / روز`;
 
-      // قهرمان هفته (کسی که مجموع هفتگی کمتری داشته، وقتی هر دو حداقل یک ثبت دارند)
+      // قهرمان هفته
       const weekBanner = document.getElementById('weekly-winner-banner');
       const weekWinnerText = document.getElementById('weekly-winner-text');
       if (countA > 0 && countD > 0) {
         weekBanner.classList.remove('hidden');
         if (totalA < totalD) {
-          weekWinnerText.textContent = 'قهرمان هفته 🍓🏆: علیسینا با مصرف کمتر!';
+          weekWinnerText.textContent = '🍓🏆 قهرمان هفته: علیسینا با مصرف کمتر!';
         } else if (totalD < totalA) {
-          weekWinnerText.textContent = 'قهرمان هفته 🍓🏆: دایانا با مصرف کمتر!';
+          weekWinnerText.textContent = '🍓🏆 قهرمان هفته: دایانا با مصرف کمتر!';
         } else {
-          weekWinnerText.textContent = 'قهرمان هفته 🍓🏆: هر دو مساوی و فوق‌العاده!';
+          weekWinnerText.textContent = '🍓🏆 قهرمان هفته: هر دو مساوی و فوق‌العاده!';
         }
       } else {
         weekBanner.classList.add('hidden');
       }
 
-      // رندر نمودار میله‌ای ۷ روز
+      // نمودار میله‌ای ۷ روز
       const chartEl = document.getElementById('weekly-chart');
       chartEl.innerHTML = days.map(day => {
-        const hA = day.alisina !== null ? Math.max(6, Math.round((day.alisina / maxVal) * 100)) : 0;
-        const hD = day.dayana !== null ? Math.max(6, Math.round((day.dayana / maxVal) * 100)) : 0;
+        const hA = day.alisina !== null ? Math.max(7, Math.round((day.alisina / maxVal) * 100)) : 0;
+        const hD = day.dayana !== null ? Math.max(7, Math.round((day.dayana / maxVal) * 100)) : 0;
         const isSelected = day.key === selectedDateKey;
 
         return `
           <div onclick="jumpToDate('${day.key}')" class="flex-1 flex flex-col items-center h-full justify-end cursor-pointer group">
             <div class="w-full flex items-end justify-center gap-1.5 h-32 px-0.5">
-              <!-- میله علیسینا -->
-              <div class="w-3 sm:w-4 bg-leaf-light rounded-t-lg h-full flex items-end overflow-hidden relative" title="علیسینا: ${formatDuration(day.alisina)}">
-                <div class="w-full bg-leaf-main rounded-t-lg transition-all duration-500 group-hover:bg-leaf-dark" style="height: ${hA}%"></div>
+              <div class="w-3 sm:w-4 bg-strawberry-light rounded-t-lg h-full flex items-end overflow-hidden" title="علیسینا: ${formatDuration(day.alisina)}">
+                <div class="w-full bg-strawberry-main rounded-t-lg transition-all duration-500 group-hover:bg-strawberry-dark" style="height: ${hA}%"></div>
               </div>
-              <!-- میله دایانا -->
-              <div class="w-3 sm:w-4 bg-strawberry-light rounded-t-lg h-full flex items-end overflow-hidden relative" title="دایانا: ${formatDuration(day.dayana)}">
-                <div class="w-full bg-strawberry-main rounded-t-lg transition-all duration-500 group-hover:bg-strawberry-dark" style="height: ${hD}%"></div>
+              <div class="w-3 sm:w-4 bg-berry-light rounded-t-lg h-full flex items-end overflow-hidden" title="دایانا: ${formatDuration(day.dayana)}">
+                <div class="w-full bg-berry-main rounded-t-lg transition-all duration-500 group-hover:bg-berry-dark" style="height: ${hD}%"></div>
               </div>
             </div>
-            <span class="mt-2 text-[10px] sm:text-[11px] font-medium ${isSelected ? 'text-strawberry-dark font-extrabold underline' : 'text-cocoa-light'}">
+            <span class="mt-2 text-[10px] sm:text-[11px] font-semibold ${isSelected ? 'text-strawberry-main font-extrabold underline' : 'text-cocoa-light'}">
               ${formatShamsiWeekday(day.dateObj)}
             </span>
           </div>
         `;
       }).join('');
+    }
 
-      // رندر لیست ۷ روز اخیر (از جدیدترین به قدیمی‌ترین)
-      const listEl = document.getElementById('weekly-history-list');
-      listEl.innerHTML = [...days].reverse().map(day => {
-        const isSelected = day.key === selectedDateKey;
+    function renderHistoryList() {
+      const listEl = document.getElementById('history-list');
+      const loggedKeys = Object.keys(logsMap)
+        .filter(k => logsMap[k] && (logsMap[k].alisina !== null || logsMap[k].dayana !== null))
+        .sort((a, b) => b.localeCompare(a))
+        .slice(0, 10);
+
+      if (loggedKeys.length === 0) {
+        listEl.innerHTML = '<div class="text-center text-xs text-cocoa-light py-6">هنوز ساعتی ثبت نشده؛ اولین ثبت رو انجام بده 🍓</div>';
+        return;
+      }
+
+      listEl.innerHTML = loggedKeys.map(key => {
+        const dObj = parseDateKey(key);
+        const entry = logsMap[key];
+        const isSelected = key === selectedDateKey;
+
         return `
-          <div onclick="jumpToDate('${day.key}')" class="cursor-pointer flex items-center justify-between px-3.5 py-2.5 rounded-2xl border transition-all ${isSelected ? 'bg-strawberry-light/50 border-strawberry-main' : 'bg-cream/70 border-strawberry-pastel/40 hover:bg-strawberry-light/30'}">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold text-cocoa-main">${formatShamsiWeekday(day.dateObj)}</span>
-              <span class="text-[11px] text-cocoa-light">${formatShamsiShort(day.dateObj)}</span>
+          <div onclick="jumpToDate('${key}')" class="cursor-pointer flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl border transition-all ${isSelected ? 'bg-strawberry-light/60 border-strawberry-main' : 'bg-cream/80 border-blush/70 hover:bg-strawberry-light/30'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-bold text-cocoa-main">${formatShamsiWeekday(dObj)}</span>
+              <span class="text-[11px] text-cocoa-light truncate">${formatShamsiShort(dObj)}</span>
             </div>
-            <div class="flex items-center gap-2 text-xs font-bold">
-              <span class="px-2.5 py-1 rounded-xl bg-leaf-light text-leaf-dark">${formatDurationCompact(day.alisina)}</span>
-              <span class="px-2.5 py-1 rounded-xl bg-strawberry-light text-strawberry-dark">${formatDurationCompact(day.dayana)}</span>
+
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-strawberry-light text-strawberry-dark" title="علیسینا">${formatDurationCompact(entry.alisina)}</span>
+              <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-berry-light text-berry-dark" title="دایانا">${formatDurationCompact(entry.dayana)}</span>
+              <button onclick="deleteDayLogs(event, '${key}')" title="حذف ثبت این روز" class="p-1.5 rounded-xl text-cocoa-light hover:text-red-500 hover:bg-red-50 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3m-9 0h10"/>
+                </svg>
+              </button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // ==========================================
-    // راه‌اندازی Firebase و همگام‌سازی لحظه‌ای
-    // ==========================================
-    async function initFirebase() {
-      if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-        updateSyncUI('local', 'حالت آفلاین (نمایشی)');
-        return;
-      }
-
-      try {
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        // قانون ۳: احراز هویت قبل از هر کوئری
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, (user) => {
-          if (!user) return;
-          currentUser = user;
-          isFirebaseReady = true;
-          updateSyncUI('online', 'همگام‌سازی زنده فعال');
-          subscribeToFirestore();
-        });
-      } catch (err) {
-        console.error('Firebase init error:', err);
-        updateSyncUI('local', 'حالت آفلاین');
-      }
-    }
-
-    function subscribeToFirestore() {
-      if (!currentUser || !db) return;
-
-      // اشتراک زنده روی لاگ‌های روزانه (قانون ۱ و ۲: مسیر دقیق بدون کوئری پیچیده)
-      const logsCol = collection(db, 'artifacts', appId, 'public', 'data', 'insta_logs');
-      onSnapshot(logsCol, (snapshot) => {
-        const nextMap = {};
-        snapshot.forEach((docSnap) => {
-          nextMap[docSnap.id] = docSnap.data();
-        });
-        logsMap = nextMap;
-        renderAll();
-        loadInputsForSelectedDate();
-      }, (error) => {
-        console.error('Firestore logs snapshot error:', error);
-      });
-
-      // اشتراک زنده روی عکس‌های آواتار
-      const profilesCol = collection(db, 'artifacts', appId, 'public', 'data', 'insta_profiles');
-      onSnapshot(profilesCol, (snapshot) => {
-        snapshot.forEach((docSnap) => {
-          if (docSnap.id === 'avatars') {
-            const data = docSnap.data();
-            if (data.alisina) avatarsData.alisina = data.alisina;
-            if (data.dayana) avatarsData.dayana = data.dayana;
-            applyAvatarsUI();
-          }
-        });
-      }, (error) => {
-        console.error('Firestore profiles snapshot error:', error);
-      });
-    }
-
+    // =====================================================
     // شروع اولیه برنامه
+    // =====================================================
     window.addEventListener('DOMContentLoaded', () => {
+      applyAvatarsUI();
       selectUser('alisina');
       renderAll();
       loadInputsForSelectedDate();
-      initFirebase();
+      fetchAllFromSupabase();
+      subscribeRealtime();
     });
   </script>
 </body>
